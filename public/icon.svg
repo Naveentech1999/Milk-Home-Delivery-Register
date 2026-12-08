@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="92" fill="#ffc400"/>
+<path d="M100 160l35-38 28-55 40 28-19 45 10 18" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 183c0-22 18-40 40-40h285c24 0 43 19 43 43v116c0 25-20 45-45 45H117c-25 0-45-20-45-45z" fill="#fff"/>
+<path d="M85 195c0-20 16-36 36-36h273c21 0 38 17 38 38v93c0 23-18 41-41 41H126c-23 0-41-18-41-41z" fill="#fff"/>
+<text x="256" y="245" text-anchor="middle" font-family="Arial,sans-serif" font-size="68" font-weight="800" font-style="italic" fill="#164a78">Balaji</text>
+<text x="256" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="58" font-weight="800" font-style="italic" fill="#164a78">Milk Point</text>
+<path d="M110 355c65 60 224 68 294-4" fill="none" stroke="#164a78" stroke-width="15" stroke-linecap="round"/>
+<path d="M210 390c25-22 67-22 92 0-19 24-72 24-92 0z" fill="#164a78"/>
+<circle cx="232" cy="382" r="5" fill="#fff"/><circle cx="278" cy="382" r="5" fill="#fff"/>
+</svg>
