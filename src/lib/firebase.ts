@@ -2,7 +2,7 @@ import { initializeApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 const firebaseConfig = {
- apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyAcT0cHmRxA3AKG0Vp23bPJ3thkYfhQ94',
+ apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyAcT0cHmRxA3AKG0Vp23bPJ3thkYfhQy94',
  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'milk-home-delivery-6b075.firebaseapp.com',
  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'milk-home-delivery-6b075',
  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'milk-home-delivery-6b075.firebasestorage.app',
