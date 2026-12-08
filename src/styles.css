@@ -18,3 +18,9 @@
 .card-details{transform-origin:top;animation:cardReveal .28s ease both}
 @keyframes cardReveal{from{opacity:0;transform:translateY(-7px) scaleY(.97)}to{opacity:1;transform:translateY(0) scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.customer-expand-card,.card-toggle,.card-chevron{transition:none}.card-details{animation:none}}
+
+/* Standalone expand/collapse arrows — no circle, border or button background */
+.card-toggle{appearance:none;border:0!important;background:transparent!important;box-shadow:none!important;color:#174b75!important;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:36px;padding:0!important;cursor:pointer;transition:color .18s ease,transform .18s ease}
+.card-toggle:hover,.card-toggle:focus{background:transparent!important;box-shadow:none!important;color:#155eef!important;transform:scale(1.12);outline:none}
+.card-chevron{display:block;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s ease}
+.card-chevron.is-open{transform:translateY(3px) rotate(225deg)}
