@@ -6,3 +6,15 @@
 /* Smooth expand/collapse controls for customer and register cards */
 .card-toggle{display:inline-grid;place-items:center;flex:0 0 36px;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}.card-toggle:hover{background:#edf3ff;border-color:#155eef}.card-chevron{display:inline-block;font-size:15px;line-height:1;transition:transform .28s cubic-bezier(.2,.8,.2,1)}.card-chevron.is-open{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){.card-toggle,.card-chevron{transition:none}}
+
+/* Refined expandable cards: gentle lift, soft highlight and a custom chevron */
+.customer-expand-card{background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);border-color:#e3eaf4!important;box-shadow:0 3px 12px rgba(25,65,120,.045);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease;transform:translateY(0)}
+.customer-expand-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(25,65,120,.09);border-color:#c9dcf8!important}
+.customer-expand-card.card-expanded{background:#f4f8ff;border-color:#b9d2f5!important;box-shadow:0 9px 24px rgba(21,94,239,.09)}
+.card-toggle{border:0!important;background:#eaf2ff!important;color:#245a9d!important;box-shadow:inset 0 0 0 1px #dce9fb;transition:background .2s ease,box-shadow .2s ease,transform .24s ease}
+.card-toggle:hover{background:#dceaff!important;transform:scale(1.06)}
+.card-chevron{display:block;width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.card-chevron.is-open{transform:translateY(3px) rotate(225deg)}
+.card-details{transform-origin:top;animation:cardReveal .28s ease both}
+@keyframes cardReveal{from{opacity:0;transform:translateY(-7px) scaleY(.97)}to{opacity:1;transform:translateY(0) scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.customer-expand-card,.card-toggle,.card-chevron{transition:none}.card-details{animation:none}}
