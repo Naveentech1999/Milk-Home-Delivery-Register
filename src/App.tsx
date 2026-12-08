@@ -1,4 +1,4 @@
-import { useEffect,useMemo,useState,type FormEvent } from 'react';
+import { useEffect,useMemo,useState,type FormEvent,type ReactNode } from 'react';
 import { addDoc,collection,doc,onSnapshot,orderBy,query,serverTimestamp,setDoc,updateDoc,where,getDocs } from 'firebase/firestore';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -12,7 +12,7 @@ const blank:Customer={name:'',mobile:'',whatsapp:'',address:'',apartment:'',floo
 const brands=['Heritage','Vijaya','Amul','Jersey','Other'];
 const priorMonth=(m:string)=>{const [y,n]=m.split('-').map(Number);const d=new Date(y,n-2,1);return monthKey(d)};
 function calc(c:Customer,m:string,r?:MonthlyRegister,mode:'monthly'|'daily'='monthly'){let absent=0,extra=0,returned=0,delivered=0;Object.values(r?.days||{}).forEach(x=>{if(x.status==='absent')absent+=c.dailyQuantity;else delivered+=x.deliveredQuantity||c.dailyQuantity;extra+=x.extraQuantity||0;returned+=x.returnedPackets||0});const regular=c.dailyQuantity*daysInMonth(m)*c.unitPrice,absentAmount=absent*c.unitPrice,extraAmount=extra*c.unitPrice,returnAmount=returned*c.unitPrice,delivery=mode==='monthly'?c.dailyQuantity*c.deliveryChargeRate:delivered*c.deliveryChargeRate,pre=Math.max(0,regular+extraAmount+delivery+c.openingBalance-absentAmount-returnAmount),advance=Math.min(c.advanceBalance,pre);return{regular,absent:absentAmount,extra:extraAmount,returned:returnAmount,delivery,advance,total:Math.max(0,pre-advance),absentQty:absent,extraQty:extra,returnedQty:returned}}
-function Heading({title,desc,action}:{title:string;desc:string;action?:React.ReactNode}){return <div className="page-heading"><div><div className="eyebrow">MILK HOME DELIVERY</div><h1>{title}</h1><p>{desc}</p></div>{action}</div>}
+function Heading({title,desc,action}:{title:string;desc:string;action?:ReactNode}){return <div className="page-heading"><div><div className="eyebrow">MILK HOME DELIVERY</div><h1>{title}</h1><p>{desc}</p></div>{action}</div>}
 export default function App(){const {user,loading}=useAuth();const [page,setPage]=useState<Page>('dashboard'),[customers,setCustomers]=useState<Customer[]>([]),[payments,setPayments]=useState<Payment[]>([]),[registers,setRegisters]=useState<MonthlyRegister[]>([]),[prior,setPrior]=useState<MonthlyRegister[]>([]),[month,setMonth]=useState(monthKey()),[mode,setMode]=useState<'monthly'|'daily'>('monthly'),[notice,setNotice]=useState(''),[show,setShow]=useState(false),[edit,setEdit]=useState<Customer|null>(null),[form,setForm]=useState<Customer>(blank),[selected,setSelected]=useState('');
 useEffect(()=>{if(!user)return;return onSnapshot(query(collection(db,'customers'),orderBy('name')),s=>setCustomers(s.docs.map(d=>({id:d.id,...d.data()} as Customer))),e=>setNotice(e.message))},[user]);
 useEffect(()=>{if(!user)return;return onSnapshot(collection(db,'payments'),s=>setPayments(s.docs.map(d=>({id:d.id,...d.data()} as Payment))),e=>setNotice(e.message))},[user]);
