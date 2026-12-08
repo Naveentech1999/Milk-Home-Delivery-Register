@@ -1,28 +1,26 @@
 # Milk Home Delivery Register
 
-A responsive milk delivery register built with Bootstrap 5, Firebase Authentication and Cloud Firestore. It is a static web app and can be deployed directly to Vercel from this GitHub repository.
+Responsive React + TypeScript + Bootstrap 5 app for household monthly milk subscriptions. Firebase Authentication (Email/Password) and Cloud Firestore are used for persistence.
+
+## Run locally
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+Build with `npm run build`; preview with `npm run preview`.
 
 ## Deploy to Vercel
-1. Import this GitHub repository in Vercel.
-2. Framework preset: **Other** (static site).
-3. Build command: leave blank.
-4. Output directory: `.`
-5. Deploy.
+1. Import this repository in Vercel.
+2. Framework preset: Vite; build command: `npm run build`; output directory: `dist`.
+3. Add the `VITE_FIREBASE_*` variables from `.env.example` in Vercel Project Settings → Environment Variables.
+4. Deploy and add the Vercel domain in Firebase Authentication → Settings → Authorized domains.
 
-## Firebase setup
-- Firebase project: `milk-home-delivery-6b075`
-- Enable **Authentication → Email/Password**.
-- Create staff login accounts in Firebase Authentication.
-- Create/enable Cloud Firestore.
-- Add your Vercel domain under Authentication → Settings → Authorized domains.
-- Configure Firestore security rules before using real customer data. Do not allow unrestricted public reads or writes.
+## Firebase collections
+`customers`, `monthlyRegisters`, `monthlyBills`, and `payments`.
 
-## Included
-- Email/password sign-in
-- Customer registration and pause/activate
-- Monthly delivery register (unmarked / delivered / absent)
-- Payment recording and history
-- Monthly estimate dashboard
+## Billing notes
+The app calculates regular milk using daily quantity × actual calendar days × unit price. Previous-month absence, extra milk and returned packet entries are used as bill adjustments. Draft bill creation, payment allocation and advance-ledger handling still require further testing before production use.
 
-## Important limitations
-This is an initial working foundation, not a production-ready accounting system. Monthly estimates currently do not calculate prior-month absence credits, extra milk, packet returns, advance allocation, or invoice settlement. Add role-based Firestore rules and test all billing calculations before using it for actual customer accounts.
+## Security
+Configure least-privilege Firestore rules and approved staff access before entering real customer data. Never place service-account credentials in frontend code.
