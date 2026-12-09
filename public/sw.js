@@ -1,9 +1,11 @@
-const CACHE_NAME = 'balaji-milk-point-v11';
+const CACHE_NAME = 'balaji-milk-point-v12';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icon.svg'];
+
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
   self.skipWaiting();
 });
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -11,17 +13,24 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  if (event.request.mode === 'navigate' || new URL(event.request.url).pathname === '/index.html') {
-    event.respondWith(fetch(event.request, {cache: 'no-store'}).catch(() => caches.match('/')));
+
+  const url = new URL(event.request.url);
+  if (event.request.mode === 'navigate' || url.pathname === '/index.html') {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }).catch(() => caches.match('/')));
     return;
   }
-  event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-    if (response.ok && /\.(?:css|js|svg|webmanifest|woff2?)$/i.test(new URL(event.request.url).pathname)) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-    }
-    return response;
-  }).catch(() => caches.match('/'))));
+
+  // Vite assets are content-hashed. Always fetch the exact deployed chunk from
+  // the network instead of serving a stale JS/CSS chunk from an older release.
+  if (url.pathname.startsWith('/assets/') || /\\.(?:js|css|mjs)$/i.test(url.pathname)) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
+
+  if (url.pathname === '/manifest.webmanifest' || url.pathname === '/icon.svg') {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }).catch(() => caches.match(event.request)));
+  }
 });
