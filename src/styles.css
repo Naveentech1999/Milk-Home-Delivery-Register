@@ -166,3 +166,24 @@ body{background:#f6f8f1;color:#263321}
 .milk-bike-banner{position:relative;display:grid;grid-template-columns:1fr .9fr;align-items:center;min-height:218px;overflow:hidden;margin-bottom:24px;padding:25px 30px;border-radius:23px;background:linear-gradient(112deg,#234b16 0%,#477d21 58%,#a7d93d 100%);box-shadow:0 12px 30px rgba(43,78,20,.13);color:#fff}.milk-bike-copy{position:relative;z-index:2}.milk-bike-kicker{font-size:9px;letter-spacing:1.5px;font-weight:850;color:#d8f2a5}.milk-bike-copy h2{font:800 clamp(26px,3.4vw,38px)/1.08 Manrope;color:#fff;letter-spacing:-1px;margin:11px 0}.milk-bike-copy h2 em{font-style:normal;color:#d9f39d}.milk-bike-copy p{font-size:11px;color:#e4f1d9;margin:0 0 15px}.milk-bike-copy button{border:0;border-radius:11px;background:#eff8dc;color:#315d16;padding:10px 15px;font-size:11px;font-weight:800}.milk-bike-copy button:hover{background:#fff}.milk-bike-art{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-width:0}.milk-bike-art:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#d7f1a4;opacity:.2}.milk-bike-art svg{position:relative;width:min(100%,360px);height:auto;max-height:205px;filter:drop-shadow(0 10px 10px rgba(23,48,13,.13))}
 .login-delivery-art svg{width:100%;height:100%;max-height:190px;position:relative;z-index:1;filter:drop-shadow(0 10px 10px rgba(23,48,13,.13))}
 @media(max-width:760px){.topbar{height:62px;padding:0 14px}.header-brand-chip{gap:8px}.header-brand-icon{width:34px;height:34px;font-size:18px}.header-brand-chip strong{font-size:12px}.header-brand-chip small{font-size:6px}.breadcrumb-label{display:none}.milk-bike-banner{grid-template-columns:1fr .8fr;min-height:175px;padding:19px 16px;margin-bottom:18px;border-radius:19px}.milk-bike-copy h2{font-size:24px}.milk-bike-copy p{font-size:9px;line-height:1.45;margin-bottom:11px}.milk-bike-copy button{padding:9px 11px;font-size:9px}.milk-bike-art svg{width:175px;max-width:100%;max-height:130px}.milk-bike-art:before{width:120px;height:120px}.delivery-login-shell{padding:0}.login-delivery-art{right:4px;bottom:32px;width:155px;min-height:120px}.login-delivery-art svg{max-height:125px}}
+
+/* Palette sampled from the supplied Foodie reference video */
+:root{--foodie-olive-900:#30420d;--foodie-olive-800:#405010;--foodie-olive-700:#507020;--foodie-olive-600:#608020;--foodie-olive-500:#78983a;--foodie-olive-200:#c7d99a;--foodie-olive-100:#e8efd9;--foodie-cream:#f5f7ef}
+body,.main-area{background:var(--foodie-cream)!important}
+.btn-primary,.delivery-login-submit{background:linear-gradient(110deg,#405010,#78983a)!important;border-color:#507020!important;color:#fff!important}
+.btn-primary:hover,.delivery-login-submit:hover{background:linear-gradient(110deg,#30420d,#608020)!important}
+.sidebar .nav-link.active,.mobile-nav button.active i,.home-stat-icon,.home-action-icon{background:#e8efd9!important;color:#405010!important}
+.sidebar-brand strong,.mobile-brand,.page-heading h1,.home-section-heading h2,.home-action-grid strong,.login-form-heading h2{color:#405010!important}
+.header-brand-icon{background:#e8efd9!important;color:#507020!important}
+.header-brand-chip strong{color:#405010!important}
+.header-brand-chip small,.home-kicker{color:#78983a!important}
+.milk-bike-banner,.login-visual{background:linear-gradient(125deg,#30420d 0%,#405b16 48%,#608020 100%)!important}
+.milk-bike-copy h2 em,.login-visual-copy h1 em{color:#d4e6a7!important}
+.milk-bike-copy button{background:#e8efd9!important;color:#405010!important}
+.milk-bike-art:before,.hero-sun{background:#c7d99a!important;opacity:.22}
+.delivery-login-shell,.login-shell{background:radial-gradient(circle at 15% 8%,#e8efd9 0,transparent 32%),#f5f7ef!important}
+.delivery-login-card,.login-card,.panel,.stat-card,.customer-expand-card{border-color:#e3e9d7!important}
+.form-control:focus,.form-select:focus,.login-input-wrap:focus-within{border-color:#78983a!important;box-shadow:0 0 0 .2rem rgba(120,152,58,.16)!important}
+.day-cell.delivered{background:#e8efd9!important;color:#405b16!important}
+.badge.bg-success{background:#e8efd9!important;color:#405b16!important}
+.mobile-nav button.active{color:#507020!important}
