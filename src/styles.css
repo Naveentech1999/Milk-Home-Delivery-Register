@@ -187,3 +187,10 @@ body,.main-area{background:var(--foodie-cream)!important}
 .day-cell.delivered{background:#e8efd9!important;color:#405b16!important}
 .badge.bg-success{background:#e8efd9!important;color:#405b16!important}
 .mobile-nav button.active{color:#507020!important}
+
+/* Real delivery clips: login opening and app header */
+.login-delivery-art{width:100%;min-height:180px;overflow:hidden}
+.login-opening-video{display:block;width:100%;height:100%;max-height:205px;object-fit:contain;object-position:center;border-radius:16px;position:relative;z-index:1}
+.header-video-wrap{overflow:hidden;padding:0;background:#e8efd9!important}
+.header-rider-video{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}
+@media(max-width:760px){.login-delivery-art{right:4px;bottom:32px;width:155px;min-height:120px}.login-opening-video{max-height:125px}.header-video-wrap{width:34px;height:34px;flex:0 0 34px}.header-rider-video{border-radius:11px}}
